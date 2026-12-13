@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commandes — Guardix</title>
+<meta name="description" content="Toutes les commandes slash de Guardix.">
+<meta property="og:title" content="Guardix">
+<meta property="og:description" content="Le bot Discord tout-en-un, avec un dashboard et les statistiques de ton serveur en direct.">
+<meta property="og:image" content="dashboard.jpg">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">Guardix</a>
+  <nav aria-label="Principale"><a href="fonctionnalites.html">Fonctionnalités</a><a href="dashboard.html">Dashboard</a><a href="demos.html">Démos</a><a href="modules.html">Modules</a><a href="commandes.html" aria-current="page">Commandes</a></nav>
+  <span class="sp"></span>
+  <a class="btn ghost sm" id="dash" href="#">Ouvrir le dashboard</a>
+  <a class="btn red sm" id="invite" href="#">Ajouter Guardix</a>
+</div></header>
+<main>
+<div class="wrap pagehead"><h1>Toutes les commandes</h1><p>Tape un mot dans la barre, comme sur Discord, pour filtrer la liste.</p></div>
+<section id="commandes"><div class="wrap">
+  
+  <div class="slash">
+    <div class="list" id="cmdList" role="list"></div>
+    <form onsubmit="return false"><input id="cmdSearch" value="/" aria-label="Chercher une commande" autocomplete="off"></form>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Guardix est un projet de Nopty. Il n'est pas affilié à Discord.</span><span><a id="dash2" href="#">Dashboard</a> &nbsp; <a href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener">Support</a></span></div></footer>
+<script src="site.js"></script>
+<script src="commandes.js"></script>
+</body>
+</html>

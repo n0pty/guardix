@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard — Guardix</title>
+<meta name="description" content="Le dashboard de Guardix : statistiques en direct et réglages en clics.">
+<meta property="og:title" content="Guardix">
+<meta property="og:description" content="Le bot Discord tout-en-un, avec un dashboard et les statistiques de ton serveur en direct.">
+<meta property="og:image" content="dashboard.jpg">
+<meta name="theme-color" content="#0b0709">
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="./"><img src="logo.png" alt="">Guardix</a>
+  <nav aria-label="Principale"><a href="fonctionnalites.html">Fonctionnalités</a><a href="dashboard.html" aria-current="page">Dashboard</a><a href="demos.html">Démos</a><a href="modules.html">Modules</a><a href="commandes.html">Commandes</a></nav>
+  <span class="sp"></span>
+  <a class="btn ghost sm" id="dash" href="#">Ouvrir le dashboard</a>
+  <a class="btn red sm" id="invite" href="#">Ajouter Guardix</a>
+</div></header>
+<main>
+<div class="wrap pagehead"><h1>Le dashboard</h1><p>Tu te connectes avec Discord, tu choisis ton serveur, tu vois tout et tu règles tout.</p></div>
+<section id="dashboard"><div class="wrap dash">
+  <div>
+    <h2>Tout voir, tout régler</h2>
+    <p class="lead">Tu te connectes avec ton compte Discord. Tu ne vois que les serveurs que tu gères.</p>
+    <ul>
+      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><b>Activité en direct</b><span>Messages, commandes et membres en vocal, mesurés toutes les 5 secondes.</span></div></li>
+      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><b>Évolution sur 14 jours</b><span>Compare chaque semaine à la précédente pour voir si ta commu grandit.</span></div></li>
+      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><b>Chaque module se règle en clics</b><span>Des listes de salons et de rôles, pas de commande de config à retenir.</span></div></li>
+    </ul>
+  </div>
+  <div class="crop"><img src="dashboard-stats.jpg" alt="Graphiques du dashboard : activité des 14 derniers jours et activité en direct."></div>
+</div></section>
+<div class="wrap"><div class="final">
+  <img src="logo.png" alt="">
+  <h2>Prêt à l'ajouter ?</h2>
+  <p class="lead" style="margin:12px auto 0">Gratuit. Tu l'invites, tu te connectes au dashboard, tu allumes tes modules.</p>
+  <div class="cta"><a class="btn red" id="invite3" href="#">Ajouter Guardix à mon serveur</a><a class="btn ghost" href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener">Rejoindre le serveur de support</a></div>
+</div></div>
+
+</main>
+<footer><div class="wrap"><span>Guardix est un projet de Nopty. Il n'est pas affilié à Discord.</span><span><a id="dash2" href="#">Dashboard</a> &nbsp; <a href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener">Support</a></span></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

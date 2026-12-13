@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guardix — le bot Discord tout-en-un, avec son dashboard</title>
-<meta name="description" content="Guardix gère ton serveur Discord : anti-raid, automod, tickets, niveaux, notifs TikTok… Tout se règle depuis un dashboard avec les statistiques de ton serveur en direct.">
+<meta name="description" content="Guardix gère ton serveur Discord : anti-raid, automod, tickets, niveaux, notifs TikTok. Tout se règle depuis un dashboard avec les stats en direct.">
 <meta property="og:title" content="Guardix">
 <meta property="og:description" content="Le bot Discord tout-en-un, avec un dashboard et les statistiques de ton serveur en direct.">
 <meta property="og:image" content="dashboard.jpg">
@@ -12,168 +12,16 @@
 <link rel="icon" href="logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700;9..40,800&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#0b0709;--card:#140e11;--card2:#1b1317;--line:#261b20;--line2:#36272d;--text:#f6f1f2;--muted:#a8999e;--dim:#6f6166;--accent:#f23d5c;--accent-h:#d9304e;--accent2:#ff8599;--soft:rgba(242,61,92,.13);
-  --d-rail:#1e1f22;--d-side:#2b2d31;--d-chat:#313338;--d-input:#383a40;--d-text:#dbdee1;--d-muted:#949ba4;--d-hover:#35373c;--blurple:#5865f2;--d-green:#23a55a;--d-red:#da373c;
-  --sans:"DM Sans","Segoe UI",system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:11px;font:700 15px var(--sans);border:1px solid transparent;cursor:pointer;white-space:nowrap}
-.btn.red{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(242,61,92,.28)}.btn.red:hover{background:var(--accent-h)}
-.btn.ghost{background:var(--card2);border-color:var(--line2);color:var(--text)}.btn.ghost:hover{border-color:#4a363d}
-.btn.sm{padding:8px 13px;font-size:14px;border-radius:10px}
-.btn svg{width:18px;height:18px}
-h2{font-size:clamp(30px,4vw,44px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
-.lead{color:var(--muted);font-size:17px;max-width:60ch;margin-top:12px}
-section{padding:110px 0 0}
-.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
-
-/* barre du haut */
-header.top{position:sticky;top:0;z-index:30;background:rgba(11,7,9,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-header.top .wrap{display:flex;align-items:center;gap:26px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}.brand img{width:30px;height:30px;border-radius:9px}
-header nav{display:flex;gap:22px;color:var(--muted);font-weight:600;font-size:14.5px}header nav a:hover{color:var(--text)}
-header .sp{flex:1}
-
-/* hero */
-.hero{position:relative;padding:84px 0 0;text-align:center;overflow:hidden}
-.hero::before{content:"";position:absolute;left:50%;top:-260px;width:1100px;height:700px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(242,61,92,.22),transparent);pointer-events:none}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:99px;border:1px solid var(--line2);background:var(--card);font-size:13px;font-weight:600;color:var(--muted);position:relative}
-.pill b{background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-size:11.5px}
-.hero h1{position:relative;font-size:clamp(40px,6.4vw,74px);font-weight:800;letter-spacing:-.03em;line-height:1.04;max-width:15ch;margin:22px auto 0}
-.hero p{position:relative;color:var(--muted);font-size:clamp(17px,1.7vw,19px);max-width:58ch;margin:20px auto 0}
-.hero .cta{position:relative;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
-.shot{position:relative;margin:64px auto 0;max-width:1120px;border-radius:18px;padding:8px;background:linear-gradient(180deg,rgba(242,61,92,.35),rgba(242,61,92,.04) 60%);box-shadow:0 40px 120px rgba(242,61,92,.18),0 30px 60px rgba(0,0,0,.6)}
-.shot .bar{display:flex;align-items:center;gap:7px;padding:8px 12px 10px}.shot .bar i{width:11px;height:11px;border-radius:50%;background:#3a2a30}
-.shot .bar span{margin-left:12px;font-size:12px;color:var(--dim);background:#140e11;border:1px solid var(--line);border-radius:7px;padding:3px 12px}
-.shot img{display:block;width:100%;height:auto;border-radius:11px;border:1px solid var(--line)}
-.shot::after{content:"";position:absolute;inset:auto 0 -2px 0;height:40%;background:linear-gradient(transparent,var(--bg));border-radius:0 0 18px 18px;pointer-events:none}
-
-/* points forts */
-.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
-.feat{background:linear-gradient(180deg,#171013,#130d10);border:1px solid var(--line);border-radius:16px;padding:22px}
-.feat .e{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--accent2)}.feat .e svg{width:20px;height:20px}
-.feat b{display:block;font-size:17px;margin-top:16px}.feat p{color:var(--muted);font-size:15px;margin-top:4px}
-
-/* dashboard */
-.dash{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
-.dash ul{list-style:none;margin-top:26px;display:grid;gap:16px}
-.dash li{display:grid;grid-template-columns:34px 1fr;gap:12px}
-.dash li .e{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--accent2)}.dash li svg{width:17px;height:17px}
-.dash li b{display:block}.dash li span{color:var(--muted);font-size:15px}
-.crop{border-radius:16px;border:1px solid var(--line2);overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 6px rgba(242,61,92,.06)}
-.crop img{display:block;width:100%}
-
-/* démos */
-.demo-grid{display:grid;grid-template-columns:250px 1fr;gap:22px;margin-top:40px;align-items:start}
-.picker{display:flex;flex-direction:column;gap:6px}
-.picker button{all:unset;cursor:pointer;display:block;padding:12px 14px;border-radius:12px;border:1px solid transparent;color:var(--muted)}
-.picker button b{display:block;color:var(--text);font-size:15.5px}
-.picker button small{font-size:13.5px;line-height:1.4;display:block;margin-top:2px}
-.picker button:hover{background:var(--card)}
-.picker button[aria-selected="true"]{background:linear-gradient(90deg,rgba(242,61,92,.18),rgba(242,61,92,.04));border-color:rgba(242,61,92,.35)}
-.picker button:focus-visible{outline:2px solid var(--accent2)}
-.discord{display:grid;grid-template-columns:62px 200px 1fr;height:540px;border-radius:14px;overflow:hidden;background:var(--d-chat);color:var(--d-text);font-size:15px;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px var(--line2)}
-.rail{background:var(--d-rail);display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 0}
-.rail i{width:44px;height:44px;border-radius:50%;background:var(--d-chat);display:grid;place-items:center;font-style:normal;font-weight:700;color:var(--d-muted)}
-.rail i.cur{border-radius:14px;background:var(--accent);color:#fff}
-.rail hr{width:30px;border:0;border-top:2px solid var(--d-hover)}
-.side{background:var(--d-side);display:flex;flex-direction:column;min-width:0;min-height:0}
-.side h4{padding:14px;border-bottom:1px solid #1f2023;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chans{padding:10px 8px;overflow:auto;flex:1}
-.cat{font-size:12px;font-weight:700;color:var(--d-muted);padding:14px 6px 4px}
-.ch{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:4px;color:var(--d-muted);cursor:pointer;white-space:nowrap;overflow:hidden;transition:opacity .4s,max-height .4s}
-.ch:hover{background:var(--d-hover);color:var(--d-text)}.ch.cur{background:#404249;color:#fff}.ch.unread{color:#fff;font-weight:700}
-.ch .hash{opacity:.7;font-weight:400}.ch.gone{opacity:0;max-height:0;padding:0}.ch.new{animation:pop .5s}@keyframes pop{from{background:rgba(242,61,92,.5)}}
-.chat{display:flex;flex-direction:column;min-width:0;min-height:0;position:relative}
-.chat-head{height:49px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid #26272b;font-weight:700;flex:none}
-.chat-head .hash{color:var(--d-muted);font-size:22px;font-weight:400}
-.chat-head .lock{margin-left:auto;font-size:13px;font-weight:600;color:#f0b232;display:none}.chat-head .lock.show{display:block}
-.msgs{flex:1;min-height:0;overflow-y:auto;padding:12px 0 8px;display:flex;flex-direction:column}.msgs .spacer{flex:1}
-.m{display:grid;grid-template-columns:40px 1fr;gap:0 14px;padding:4px 16px;margin-top:10px;transition:opacity .35s}
-.m:hover{background:#2e3035}.m.cont{margin-top:0;padding-top:1px}.m.cont .av{visibility:hidden;height:0}.m.cont .who{display:none}
-.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
-.who{font-weight:600;color:#fff}.who .tag{background:var(--blurple);color:#fff;font-size:10px;font-weight:700;padding:1px 4px;border-radius:3px;margin-left:5px;vertical-align:2px}
-.who time{color:var(--d-muted);font-size:12px;font-weight:400;margin-left:6px}
-.txt{white-space:pre-wrap;overflow-wrap:anywhere}.m.dying{opacity:.25;text-decoration:line-through}
-.m.sys{color:var(--d-muted);margin-top:2px}.m.sys .av{background:none;height:22px;color:var(--d-green);font-size:18px}.m.sys b{color:#fff;font-weight:600}
-.mention{background:rgba(88,101,242,.3);color:#c9cdfb;border-radius:3px;padding:0 2px}
-.eph{font-size:12px;color:var(--d-muted);margin-top:2px}
-.embed{margin-top:6px;max-width:460px;background:var(--d-side);border-left:4px solid var(--blurple);border-radius:4px;padding:10px 14px 12px}
-.embed b.t{display:block;color:#fff;margin-bottom:4px}.embed .f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-size:14px}.embed .f span{display:block;font-weight:700;color:#fff}
-.dbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.dbtn{border:0;border-radius:4px;padding:7px 14px;font:600 14px var(--sans);color:#fff;background:#4e5058;cursor:pointer}
-.dbtn.p{background:var(--blurple)}.dbtn.s{background:var(--d-green)}.dbtn.d{background:var(--d-red)}.dbtn:disabled{opacity:.5;cursor:not-allowed}
-.compose{padding:0 16px 18px;flex:none}
-.compose form{display:flex;gap:8px;background:var(--d-input);border-radius:8px;padding:4px 6px 4px 14px;align-items:center}
-.compose input{flex:1;background:none;border:0;color:var(--d-text);font:15px var(--sans);padding:9px 0;min-width:0}.compose input:focus{outline:none}
-.compose form:focus-within{box-shadow:0 0 0 2px var(--accent)}.compose input:disabled{cursor:not-allowed}
-.compose .send{background:var(--accent);color:#fff;border:0;border-radius:6px;padding:7px 12px;font:700 14px var(--sans);cursor:pointer}.compose .send:disabled{opacity:.4}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px;min-height:48px}
-.controls .btn{padding:10px 16px;font-size:14.5px}
-.controls .btn.blurple{background:var(--accent);color:#fff}.controls .btn.blurple:hover{background:var(--accent-h)}
-.controls .btn.chalk{background:var(--card2);border-color:var(--line2);color:var(--text)}
-.controls .btn:disabled{opacity:.5}
-.controls .hint{color:var(--muted);font-size:14px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--card2);border:1px solid var(--line2);color:var(--text);border-radius:99px;padding:7px 13px;font:14px var(--sans);cursor:pointer}.chip:hover{border-color:var(--accent)}
-.xpbar{display:flex;align-items:center;gap:12px;flex:1;min-width:220px;font-size:14px;color:var(--muted)}
-.xpbar .track{flex:1;height:10px;border-radius:99px;background:var(--card2);overflow:hidden}.xpbar .fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
-.rank{margin-top:8px;width:min(440px,100%);background:#1c1d21;border-radius:12px;padding:14px;display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center}
-.rank .rav{width:64px;height:64px;border-radius:50%;background:#7c3aed;display:grid;place-items:center;font-weight:700;font-size:26px;color:#fff;box-shadow:0 0 0 3px var(--accent)}
-.rank .row{display:flex;justify-content:space-between;align-items:baseline}.rank .row b{font-size:18px;color:#fff}.rank .row span{font-weight:800;color:var(--accent2);font-size:18px}
-.rank .track{height:12px;border-radius:99px;background:#2b2d31;margin-top:8px;overflow:hidden}.rank .track i{display:block;height:100%;background:var(--accent)}.rank small{color:var(--d-muted)}
-.modal-back{position:absolute;inset:0;background:rgba(0,0,0,.6);display:grid;place-items:center;z-index:5}
-.modal{background:var(--d-chat);border-radius:8px;width:min(420px,92%);padding:18px}.modal b{color:#fff;font-size:18px}
-.modal label{display:block;font-size:12px;font-weight:700;color:#b5bac1;margin:14px 0 6px}
-.modal textarea{width:100%;height:80px;background:var(--d-rail);border:0;border-radius:4px;color:var(--d-text);font:14px var(--sans);padding:10px;resize:none}
-.modal .dbtns{justify-content:flex-end;margin-top:14px}
-
-/* modules */
-.board{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
-.group{background:linear-gradient(180deg,#171013,#130d10);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
-.group h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-.group h3 small{font-size:12px;font-weight:700;color:var(--accent2);background:var(--soft);border-radius:7px;padding:2px 8px}
-.group dl{display:grid;gap:10px;margin-top:14px}
-.group dt{font-weight:700;font-size:14.5px}.group dd{color:var(--muted);font-size:14px;line-height:1.4;margin-top:-8px}
-
-/* commandes */
-.slash{margin:40px auto 0;max-width:780px;background:var(--d-chat);border-radius:14px;padding:14px;box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px var(--line2)}
-.slash .list{max-height:420px;overflow:auto;background:var(--d-side);border-radius:9px;padding:6px}
-.slash .head{font-size:12px;font-weight:700;color:var(--d-muted);padding:8px 10px}
-.cmd{display:flex;gap:12px;align-items:baseline;padding:8px 10px;border-radius:6px;color:var(--d-text);text-align:left}
-.cmd:hover{background:var(--d-hover)}.cmd b{color:#fff;white-space:nowrap}.cmd span{color:var(--d-muted);font-size:14px}
-.cmd em{margin-left:auto;font-style:normal;font-size:12px;font-weight:700;color:var(--accent2);white-space:nowrap}
-.slash form{display:flex;margin-top:10px;background:var(--d-input);border-radius:9px;padding:0 14px}
-.slash input{flex:1;background:none;border:0;color:var(--d-text);font:16px var(--sans);padding:13px 0}.slash input:focus{outline:none}
-.slash form:focus-within{box-shadow:0 0 0 2px var(--accent)}
-
-/* fin */
-.final{margin:120px 0 0;padding:70px 24px;text-align:center;border-radius:24px;border:1px solid rgba(242,61,92,.35);background:radial-gradient(600px 260px at 50% 0%,rgba(242,61,92,.25),transparent 70%),linear-gradient(180deg,#1a0f13,#120c0f)}
-.final img{width:72px;height:72px;border-radius:20px;box-shadow:0 0 40px rgba(242,61,92,.4)}
-.final h2{margin-top:18px}.final .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-footer{margin-top:70px;border-top:1px solid var(--line);color:var(--dim);font-size:14px;padding:26px 0}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer a:hover{color:var(--text)}
-
-@media (max-width:980px){.feats,.board{grid-template-columns:1fr 1fr}.dash{grid-template-columns:1fr}.demo-grid{grid-template-columns:1fr}
-  .picker{flex-direction:row;overflow-x:auto}.picker button{flex:none}.picker button small{display:none}header nav{display:none}.discord{grid-template-columns:150px 1fr;height:520px}.rail{display:none}}
-@media (max-width:620px){.feats,.board{grid-template-columns:1fr}.discord{grid-template-columns:1fr}.side{display:none}header .btn.ghost{display:none}section{padding-top:80px}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="logo.png" alt="">Guardix</a>
-  <nav aria-label="Principale"><a href="#fonctions">Fonctionnalités</a><a href="#dashboard">Dashboard</a><a href="#demos">Démos</a><a href="#modules">Modules</a><a href="#commandes">Commandes</a></nav>
+  <a class="brand" href="./"><img src="logo.png" alt="">Guardix</a>
+  <nav aria-label="Principale"><a href="fonctionnalites.html">Fonctionnalités</a><a href="dashboard.html">Dashboard</a><a href="demos.html">Démos</a><a href="modules.html">Modules</a><a href="commandes.html">Commandes</a></nav>
   <span class="sp"></span>
   <a class="btn ghost sm" id="dash" href="#">Ouvrir le dashboard</a>
   <a class="btn red sm" id="invite" href="#">Ajouter Guardix</a>
 </div></header>
-
 <main>
 <section class="hero"><div class="wrap">
   <span class="pill"><b>Nouveau</b>Les stats de ton serveur en direct</span>
@@ -181,351 +29,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <p>Anti-raid, automod, tickets, niveaux, notifs TikTok et 51 modules au total. Tu règles tout depuis un dashboard clair, et tu vois l'activité de ton serveur en temps réel.</p>
   <div class="cta">
     <a class="btn red" id="invite2" href="#"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.4 18.4 0 0 0-5.6 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.5 9.2-.3 13.8.1 18.3A19.9 19.9 0 0 0 6.1 21.3l1.3-2.1c-.7-.3-1.4-.6-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.9-9.8-3.6-13.9ZM8 15.6c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Ajouter Guardix à mon serveur</a>
-    <a class="btn ghost" href="#demos">Essayer les démos</a>
+    <a class="btn ghost" href="demos.html">Essayer les démos</a>
   </div>
   <figure class="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>Dashboard de Guardix</span></div>
     <img src="dashboard.jpg" width="2880" height="1800" alt="Aperçu du dashboard de Guardix : vue d'ensemble d'un serveur avec membres, commandes, sanctions, tickets et graphiques d'activité en direct."></figure>
 </div></section>
-
-<section id="fonctions"><div class="wrap center">
-  <h2>Tout ce qu'il faut à une commu</h2>
-  <p class="lead">Les modules qui comptent le plus, prêts en quelques clics.</p>
-  <div class="feats" style="text-align:left">
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><b>Sécurité</b><p>Anti-raid, anti-nuke, automod qui comprend « c0nn4rd » et les pubs déguisées, anti-phishing.</p></div>
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/></svg></span><b>Tickets et modmail</b><p>Support privé avec questions à l'ouverture, prise en charge, copie de la conversation à la fermeture.</p></div>
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg></span><b>Niveaux et économie</b><p>XP, cartes de rang, rôles récompenses, argent, boutique, casino et mini-jeux.</p></div>
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8z"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg></span><b>Notifs créateurs</b><p>TikTok (vidéos et lives dans deux salons), YouTube, Twitch, flux RSS et jeux gratuits.</p></div>
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><b>Accueil</b><p>Message et image de bienvenue, vérification, rôles automatiques, rôles à boutons.</p></div>
-    <div class="feat"><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><b>Statistiques</b><p>Commandes, membres actifs, sanctions, tickets, arrivées, et l'activité minute par minute.</p></div>
-  </div>
-</div></section>
-
-<section id="dashboard"><div class="wrap dash">
-  <div>
-    <h2>Un dashboard pour tout voir et tout régler</h2>
-    <p class="lead">Tu te connectes avec ton compte Discord. Tu ne vois que les serveurs que tu gères.</p>
-    <ul>
-      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span><div><b>Activité en direct</b><span>Messages, commandes et membres en vocal, mesurés toutes les 5 secondes.</span></div></li>
-      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></span><div><b>Évolution sur 14 jours</b><span>Compare chaque semaine à la précédente pour voir si ta commu grandit.</span></div></li>
-      <li><span class="e"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><div><b>Chaque module se règle en clics</b><span>Des listes de salons et de rôles, pas de commande de config à retenir.</span></div></li>
-    </ul>
-  </div>
-  <div class="crop"><img src="dashboard-stats.jpg" alt="Graphiques du dashboard : activité des 14 derniers jours et activité en direct."></div>
-</div></section>
-
-<section id="demos"><div class="wrap">
-  <h2>Essaie-le ici</h2>
-  <p class="lead">Choisis une situation et provoque-la toi-même. C'est une simulation, mais Guardix réagit comme ça sur un vrai serveur avec les réglages de base.</p>
-  <div class="demo-grid">
-    <div class="picker" role="tablist" aria-label="Démonstrations" id="picker"></div>
-    <div>
-      <div class="discord" id="discord">
-        <div class="rail" aria-hidden="true"><i class="cur">NG</i><hr><i>+</i></div>
-        <div class="side"><h4>Nova Gaming</h4><div class="chans" id="chans"></div></div>
-        <div class="chat">
-          <div class="chat-head"><span class="hash">#</span><span id="chanName">général</span><span class="lock" id="lockFlag">🔒 Serveur verrouillé</span></div>
-          <div class="msgs" id="msgs" aria-live="polite"></div>
-          <div class="compose"><form id="compose"><input id="say" autocomplete="off" placeholder="Envoyer un message" aria-label="Ton message"><button class="send" type="submit">Envoyer</button></form></div>
-        </div>
-      </div>
-      <div class="controls" id="controls"></div>
-    </div>
-  </div>
-</div></section>
-
-<section id="modules"><div class="wrap">
-  <h2>51 modules, tu allumes ceux que tu veux</h2>
-  <p class="lead">Chaque module s'active d'un clic dans le dashboard. Ceux que tu n'utilises pas ne font rien.</p>
-  <div class="board" id="board"></div>
-</div></section>
-
-<section id="commandes"><div class="wrap center">
-  <h2>Toutes les commandes</h2>
-  <p class="lead">Tape un mot dans la barre, comme sur Discord, pour filtrer la liste.</p>
-  <div class="slash">
-    <div class="list" id="cmdList" role="list"></div>
-    <form onsubmit="return false"><input id="cmdSearch" value="/" aria-label="Chercher une commande" autocomplete="off"></form>
-  </div>
-</div></section>
-
+<section><div class="wrap center"><h2>Découvre Guardix</h2><p class="lead">Chaque partie a sa page.</p>
+<div class="go">
+<a href="demos.html"><b>Essayer les démos <span>›</span></b><p>Lance un raid, écris une insulte, ouvre un ticket : regarde le bot réagir.</p></a>
+<a href="dashboard.html"><b>Le dashboard <span>›</span></b><p>Les statistiques de ton serveur en direct, et tous les réglages en clics.</p></a>
+<a href="modules.html"><b>Les 51 modules <span>›</span></b><p>Sécurité, tickets, niveaux, notifs créateurs, économie, et le reste.</p></a>
+<a href="fonctionnalites.html"><b>Fonctionnalités <span>›</span></b><p>Ce qui compte le plus pour une commu, en un coup d'œil.</p></a>
+<a href="commandes.html"><b>Toutes les commandes <span>›</span></b><p>La liste complète, avec une recherche comme sur Discord.</p></a>
+<a href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener"><b>Serveur de support <span>›</span></b><p>Une question, un bug ? L'équipe répond sur Discord.</p></a>
+</div></div></section>
 <div class="wrap"><div class="final">
   <img src="logo.png" alt="">
   <h2>Prêt à l'ajouter ?</h2>
   <p class="lead" style="margin:12px auto 0">Gratuit. Tu l'invites, tu te connectes au dashboard, tu allumes tes modules.</p>
   <div class="cta"><a class="btn red" id="invite3" href="#">Ajouter Guardix à mon serveur</a><a class="btn ghost" href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener">Rejoindre le serveur de support</a></div>
 </div></div>
+
 </main>
-
 <footer><div class="wrap"><span>Guardix est un projet de Nopty. Il n'est pas affilié à Discord.</span><span><a id="dash2" href="#">Dashboard</a> &nbsp; <a href="https://discord.gg/cRARVmyUm9" target="_blank" rel="noopener">Support</a></span></div></footer>
-
-<script>
-const BOT_ID = "1576593241011265546";
-const DASHBOARD = "http://51.68.234.157:20213/";
-const INVITE = `https://discord.com/oauth2/authorize?client_id=${BOT_ID}&permissions=8&scope=bot%20applications.commands`;
-for (const id of ["invite", "invite2", "invite3"]) Object.assign(document.getElementById(id), { href: INVITE, target: "_blank", rel: "noopener" });
-for (const id of ["dash", "dash2"]) Object.assign(document.getElementById(id), { href: DASHBOARD, target: "_blank", rel: "noopener" });
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// ===== moteur de la fausse fenêtre Discord =====
-const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-const BOT = { name: "Guardix", bot: true, img: "logo.png" };
-const ME = { name: "Toi", color: "#7c3aed" };
-const MOD = { name: "Kenza (modo)", color: "#0891b2" };
-let S = null, run = 0;
-const wait = ms => new Promise((ok, ko) => { const r = run; setTimeout(() => r === run ? ok() : ko("stop"), reduce ? Math.min(ms, 60) : ms); });
-const now = () => new Date().toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
-
-function setup(channels, active) {
-  S = { channels: channels.map(c => ({ ...c, msgs: [], unread: false })), active, last: null };
-  drawSide(); show(active);
-}
-function chan(name) { return S.channels.find(c => c.name === name); }
-function drawSide() {
-  let cat = null, h = "";
-  for (const c of S.channels) {
-    if (c.cat !== cat) { cat = c.cat; h += `<div class="cat">${esc(cat)}</div>`; }
-    h += `<div class="ch${c.name === S.active ? " cur" : ""}${c.unread ? " unread" : ""}${c.gone ? " gone" : ""}${c.fresh ? " new" : ""}" data-c="${esc(c.name)}"><span class="hash">${c.voice ? "🔊" : "#"}</span>${esc(c.name)}</div>`;
-    c.fresh = false;
-  }
-  $("#chans").innerHTML = h;
-  $("#chans").querySelectorAll(".ch").forEach(el => el.onclick = () => show(el.dataset.c));
-}
-function show(name) {
-  const c = chan(name); if (!c || c.gone) return;
-  S.active = name; c.unread = false; $("#chanName").textContent = name;
-  $("#msgs").innerHTML = `<div class="spacer"></div>`; S.lastAuthor = null;
-  c.msgs.forEach(m => render(m)); drawSide();
-  $("#say").placeholder = `Envoyer un message dans #${name}`;
-}
-function post(name, m) {
-  const c = chan(name); m.time = now(); c.msgs.push(m);
-  if (S.active === name) render(m); else { c.unread = true; drawSide(); }
-  return m;
-}
-function render(m) {
-  const box = $("#msgs"), cont = !m.sys && S.lastAuthor === m.author && !m.embed && !m.card;
-  const el = document.createElement("div");
-  if (m.sys) { el.className = "m sys"; el.innerHTML = `<div class="av">→</div><div>${m.html}</div>`; S.lastAuthor = null; }
-  else {
-    const a = m.author;
-    el.className = "m" + (cont ? " cont" : "");
-    el.innerHTML = `<div class="av" style="background:${a.color || "#5865f2"}">${a.img ? `<img src="${a.img}" alt="">` : esc(a.name[0])}</div><div>
-      <div class="who" style="color:${a.bot ? "#fff" : a.color}">${esc(a.name)}${a.bot ? '<span class="tag">APP</span>' : ""}<time>Aujourd'hui à ${m.time}</time></div>
-      ${m.html ? `<div class="txt">${m.html}</div>` : ""}${m.eph ? `<div class="eph">👁 Seul toi peux voir ce message</div>` : ""}
-      ${m.embed ? `<div class="embed" style="border-color:${m.embed.color || "#5865f2"}">${m.embed.title ? `<b class="t">${m.embed.title}</b>` : ""}<div class="txt">${m.embed.desc || ""}</div>${m.embed.fields ? `<div class="f">${m.embed.fields.map(([k, v]) => `<div><span>${k}</span>${v}</div>`).join("")}</div>` : ""}</div>` : ""}
-      ${m.card || ""}
-      ${m.buttons ? `<div class="dbtns">${m.buttons.map((b, i) => `<button class="dbtn ${b.style || ""}" data-i="${i}">${b.label}</button>`).join("")}</div>` : ""}</div>`;
-    if (m.buttons) el.querySelectorAll(".dbtn").forEach(b => b.onclick = () => m.buttons[b.dataset.i].onclick(b, el));
-    S.lastAuthor = m.author;
-  }
-  m.el = el; box.appendChild(el); box.scrollTop = box.scrollHeight;
-}
-function kill(m) { m.el?.classList.add("dying"); setTimeout(() => { const c = S.channels.find(c => c.msgs.includes(m)); if (c) c.msgs.splice(c.msgs.indexOf(m), 1); m.el?.remove(); }, 900); }
-function controls(html) { $("#controls").innerHTML = html; }
-function composer(enabled, onSend) {
-  $("#say").disabled = !enabled; $("#compose .send").disabled = !enabled;
-  $("#compose").onsubmit = e => { e.preventDefault(); const v = $("#say").value.trim(); if (!v || !enabled) return; $("#say").value = ""; onSend(v); };
-  if (!enabled) $("#say").placeholder = "Utilise les boutons sous la fenêtre";
-}
-const lock = on => $("#lockFlag").classList.toggle("show", on);
-
-// ===== filtre de mots, même logique que le bot =====
-const LEET = { 0: "o", 1: "i", 3: "e", 4: "a", 5: "s", 7: "t", 8: "b", "@": "a", $: "s", "€": "e", "!": "i", "|": "i" };
-const normWord = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[0134578@$€!|]/g, c => LEET[c]).replace(/[^a-z\s]/g, " ").replace(/([a-z])\1+/g, "$1").replace(/\s+/g, " ").trim();
-function findBadWord(text, list) {
-  const n = normWord(text), tokens = n.split(" ").filter(Boolean);
-  const dedup = x => x.replace(/([a-z])\1+/g, "$1");
-  const singles = n.match(/(?:\b[a-z]\b ?){3,}/g)?.map(x => dedup(x.replace(/ /g, ""))) || [];
-  const compact = dedup(n.replace(/ /g, ""));
-  for (const w of list.map(normWord)) {
-    if (w.length <= 4) { if (tokens.includes(w) || singles.includes(w)) return w; }
-    else if (compact.includes(w) || singles.some(s => s.includes(w))) return w;
-  }
-  return null;
-}
-const BAD = ["connard", "abruti", "fdp", "ntm", "batard", "encule", "salope"];
-
-// ===== les scénarios =====
-const ACCOUNTS = ["xX_n1tr0_Xx", "freeskins4u", "user_88231", "raid.bot.07", "nitro_gift", "user_11873", "aa_spam", "zzzzz_02", "user_40021", "lol_raid"];
-const SC = {
-  raid: {
-    t: "Anti-raid", d: "10 faux comptes débarquent en quelques secondes.",
-    async start() {
-      setup([{ cat: "Accueil", name: "arrivées" }, { cat: "Accueil", name: "règlement" }, { cat: "Discussion", name: "général" }, { cat: "Staff", name: "logs-staff" }], "arrivées");
-      post("arrivées", { sys: 1, html: `<b>Léa</b> vient d'arriver. Bienvenue !` });
-      post("arrivées", { author: BOT, html: `👋 Bienvenue <span class="mention">@Léa</span> sur **Nova Gaming** ! Tu es le 412e membre.`.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>") });
-      composer(false);
-      controls(`<button class="btn blurple" id="go">Lancer un raid</button><span class="hint">Réglages de base : 8 arrivées en 10 secondes = raid.</span>`);
-      $("#go").onclick = async () => {
-        $("#go").disabled = true; let n = 0;
-        try {
-          for (const a of ACCOUNTS) {
-            n++;
-            if (n <= 8) post("arrivées", { sys: 1, html: `<b>${a}</b> vient d'arriver. <span style="color:#f0b232">Compte créé il y a ${2 + n} h</span>` });
-            if (n === 8) {
-              await wait(500); lock(true);
-              post("arrivées", { author: BOT, embed: { color: "#da373c", title: "🚨 Raid détecté", desc: "8 arrivées en 10 secondes. Le serveur est verrouillé pendant 5 minutes : les nouveaux comptes sont expulsés automatiquement et les salons passent en lecture seule." } });
-              post("logs-staff", { author: BOT, embed: { color: "#da373c", title: "🛡️ Anti-raid", desc: "Verrouillage automatique déclenché.", fields: [["Arrivées", "8 en 10 s"], ["Durée", "5 minutes"], ["Action", "Expulsion des nouveaux"], ["Fin", "Automatique"]] } });
-            }
-            if (n > 8) post("arrivées", { author: BOT, html: `👢 <b>${a}</b> expulsé : raid en cours.` });
-            await wait(n < 8 ? 420 : 700);
-          }
-          await wait(900);
-          controls(`<button class="btn chalk" id="logs">Voir le salon #logs-staff</button><button class="btn chalk" id="again">Recommencer</button><span class="hint">Le staff peut aussi tout verrouiller à la main avec /lockdown.</span>`);
-          $("#logs").onclick = () => show("logs-staff"); $("#again").onclick = () => pick("raid");
-        } catch {}
-      };
-    },
-  },
-  automod: {
-    t: "Automod", d: "Écris une insulte, une pub ou spamme : il nettoie.",
-    async start() {
-      setup([{ cat: "Discussion", name: "général" }, { cat: "Discussion", name: "memes" }, { cat: "Staff", name: "logs-staff" }], "général");
-      post("général", { author: { name: "Léa", color: "#e11d48" }, html: "quelqu'un pour une partie de brawl ?" });
-      post("général", { author: { name: "Yanis", color: "#16a34a" }, html: "moi dans 5 min" });
-      let warns = 0; const times = [];
-      const check = async (v, m) => {
-        let why = null;
-        const bad = findBadWord(v, BAD);
-        if (bad) why = "insulte";
-        else if (/discord(\.gg|(app)?\.com\/invite)\//i.test(v)) why = "pub pour un autre serveur";
-        else if ((v.match(/@\S+/g) || []).length >= 5) why = "trop de mentions";
-        times.push(Date.now()); while (times.length && Date.now() - times[0] > 5000) times.shift();
-        const spam = times.length >= 5;
-        if (!why && !spam) return;
-        await wait(450); kill(m); warns++;
-        if (spam) {
-          times.length = 0;
-          post("général", { author: BOT, html: `🔇 <span class="mention">@Toi</span> est réduit au silence 5 minutes : spam (5 messages en 5 secondes).` });
-        } else post("général", { author: BOT, html: `⚠️ <span class="mention">@Toi</span>, ton message a été supprimé : ${why}. Avertissement n°${warns}.` });
-        post("logs-staff", { author: BOT, embed: { color: "#f0b232", title: "🧹 Message supprimé", desc: `<b>Membre :</b> Toi\n<b>Raison :</b> ${spam ? "spam" : why}${bad ? `\n<b>Mot détecté :</b> ${bad}` : ""}\n<b>Message :</b> ${esc(v)}` } });
-      };
-      composer(true, v => { const m = post("général", { author: ME, html: esc(v) }); check(v, m).catch(() => {}); });
-      controls(`<div class="chips">${["salut tout le monde !", "t'es un c0nn4rd", "c . o . n . n . a . r . d", "rejoins discord.gg/freenitro", "@a @b @c @d @e"].map(x => `<button class="chip">${esc(x)}</button>`).join("")}</div><span class="hint">Clique sur un exemple ou écris ton propre message. Envoie 5 messages très vite pour tester l'anti-spam.</span>`);
-      $("#controls").querySelectorAll(".chip").forEach(c => c.onclick = () => { $("#say").value = c.textContent; $("#compose").requestSubmit(); });
-    },
-  },
-  tickets: {
-    t: "Tickets", d: "Un membre a besoin d'aide, le staff répond en privé.",
-    async start() {
-      setup([{ cat: "Aide", name: "support" }, { cat: "Discussion", name: "général" }, { cat: "Staff", name: "logs-staff" }], "support");
-      composer(false);
-      controls(`<span class="hint">Clique sur un des boutons dans le message de Guardix.</span>`);
-      const open = (type, emoji) => {
-        const back = document.createElement("div"); back.className = "modal-back";
-        back.innerHTML = `<div class="modal" role="dialog" aria-label="Ouvrir un ticket"><b>${emoji} ${type}</b><label for="q">EXPLIQUE TON PROBLÈME EN QUELQUES MOTS</label><textarea id="q">Je n'arrive pas à avoir le rôle Brawl Stars</textarea><div class="dbtns"><button class="dbtn" id="mc">Annuler</button><button class="dbtn p" id="mo">Envoyer</button></div></div>`;
-        $(".chat").appendChild(back); back.querySelector("#q").focus();
-        back.querySelector("#mc").onclick = () => back.remove();
-        back.querySelector("#mo").onclick = async () => {
-          const q = back.querySelector("#q").value || "—"; back.remove();
-          S.channels.splice(1, 0, { cat: "Tickets", name: "ticket-0042", msgs: [], fresh: true });
-          post("support", { author: BOT, eph: 1, html: `✅ Ton ticket est ouvert : <span class="mention">#ticket-0042</span>` });
-          drawSide(); await wait(700).catch(() => {}); show("ticket-0042");
-          post("ticket-0042", { author: BOT, html: `<span class="mention">@Toi</span> <span class="mention">@Staff</span>`, embed: { color: "#5865f2", title: `${emoji} Ticket ${type}`, desc: `Salut <span class="mention">@Toi</span> ! Un membre de l'équipe va te répondre très vite.`, fields: [["Explique ton problème", esc(q)], ["Ouvert par", "Toi"]] },
-            buttons: [{ label: "🙋 Prendre en charge", style: "s", onclick: async b => { b.disabled = true; post("ticket-0042", { author: BOT, html: `🙋 <b>Kenza (modo)</b> prend ce ticket en charge.` }); await wait(900).catch(() => {}); post("ticket-0042", { author: MOD, html: "Salut ! Va dans #rôles et clique sur le bouton Brawl Stars, ça devrait marcher 👍" }); } },
-              { label: "🔒 Fermer", style: "d", onclick: (b, el) => {
-                post("ticket-0042", { author: BOT, html: "Tu es sûr de vouloir fermer ce ticket ?", buttons: [{ label: "Oui, fermer", style: "d", onclick: async bb => {
-                  bb.disabled = true; post("ticket-0042", { author: BOT, html: "🔒 Ticket fermé. Le salon sera supprimé dans 5 secondes." });
-                  await wait(1800).catch(() => {});
-                  const t = chan("ticket-0042"); t.gone = true; drawSide(); show("logs-staff");
-                  post("logs-staff", { author: BOT, embed: { color: "#64748b", title: "📁 Ticket fermé", desc: "<b>#ticket-0042</b> · Support\nLa copie complète de la conversation est jointe en fichier HTML.", fields: [["Ouvert par", "Toi"], ["Pris par", "Kenza (modo)"]] } });
-                  controls(`<button class="btn chalk" id="again">Recommencer</button>`); $("#again").onclick = () => pick("tickets");
-                } }] });
-              } }] });
-        };
-      };
-      post("support", { author: BOT, embed: { color: "#5865f2", title: "🎫 Besoin d'aide ?", desc: "Clique sur le bouton qui correspond à ta demande. Un salon privé s'ouvre avec l'équipe." },
-        buttons: [{ label: "🛠️ Support", style: "p", onclick: () => open("Support", "🛠️") }, { label: "🚩 Signalement", onclick: () => open("Signalement", "🚩") }, { label: "🤝 Partenariat", onclick: () => open("Partenariat", "🤝") }] });
-    },
-  },
-  levels: {
-    t: "Niveaux", d: "Parle, gagne de l'XP, passe au niveau suivant.",
-    async start() {
-      setup([{ cat: "Discussion", name: "général" }, { cat: "Discussion", name: "level-up" }], "général");
-      let xp = 0, lvl = 1, total = 0; const need = l => 5 * l * l + 50 * l + 100;
-      const lines = ["gg pour hier soir", "quelqu'un a vu le dernier tiktok de Nova ?", "je rush le trophée 30k", "trop fort ce nouveau brawler", "on lance un tournoi ce week-end ?", "go vocal"];
-      composer(false);
-      controls(`<button class="btn blurple" id="go">Envoyer un message</button><div class="xpbar"><span id="lv">Niveau 1</span><div class="track"><div class="fill" id="fill"></div></div><span id="xpv">0 / ${need(1)} XP</span></div>`);
-      const bar = () => { $("#fill").style.width = `${Math.min(100, xp / need(lvl) * 100)}%`; $("#xpv").textContent = `${xp} / ${need(lvl)} XP`; $("#lv").textContent = `Niveau ${lvl}`; };
-      $("#go").onclick = () => {
-        post("général", { author: ME, html: lines[Math.floor(Math.random() * lines.length)] });
-        const g = 15 + Math.floor(Math.random() * 11) + 60; xp += g; total += g; // accéléré pour la démo
-        if (xp >= need(lvl)) {
-          xp -= need(lvl); lvl++;
-          post("général", { author: BOT, html: `🎉 GG <span class="mention">@Toi</span>, tu passes <b>niveau ${lvl}</b> !`,
-            card: `<div class="rank"><div class="rav">T</div><div><div class="row"><b>Toi</b><span>NIV. ${lvl}</span></div><div class="track"><i style="width:${xp / need(lvl) * 100}%"></i></div><small>${xp} / ${need(lvl)} XP · rang #3</small></div></div>` });
-        }
-        bar();
-      };
-      bar();
-      post("général", { author: { name: "Yanis", color: "#16a34a" }, html: "tape /rank pour voir ta carte" });
-    },
-  },
-  nuke: {
-    t: "Anti-nuke", d: "Un compte admin piraté commence à tout casser.",
-    async start() {
-      setup([{ cat: "Infos", name: "annonces" }, { cat: "Infos", name: "règlement" }, { cat: "Discussion", name: "général" }, { cat: "Discussion", name: "memes" }, { cat: "Discussion", name: "clips" }, { cat: "Staff", name: "logs-staff" }], "logs-staff");
-      composer(false);
-      controls(`<button class="btn blurple" id="go">Simuler un compte admin piraté</button><span class="hint">Réglage de base : 3 actions dangereuses en 60 secondes.</span>`);
-      $("#go").onclick = async () => {
-        $("#go").disabled = true;
-        try {
-          for (const [i, name] of ["annonces", "règlement", "général"].entries()) {
-            await wait(900); chan(name).gone = true; drawSide();
-            post("logs-staff", { author: BOT, html: `🗑️ <b>Ryan (admin)</b> a supprimé le salon <b>#${name}</b>.` });
-          }
-          await wait(600);
-          post("logs-staff", { author: BOT, embed: { color: "#da373c", title: "🛡️ Anti-nuke déclenché", desc: "<b>Ryan (admin)</b> a supprimé 3 salons en 3 secondes. Tous ses rôles lui ont été retirés : il ne peut plus rien casser.", fields: [["Action", "Rôles retirés"], ["Propriétaire", "Prévenu en MP"], ["Salons supprimés", "#annonces, #règlement, #général"], ["Ensuite", "À recréer avec la liste ci-dessus"]] } });
-          await wait(1200);
-          post("logs-staff", { author: MOD, html: "ouf, il s'est fait hacker son compte, je préviens tout le monde" });
-          controls(`<button class="btn chalk" id="again">Recommencer</button><span class="hint">Les bots ajoutés sans autorisation sont aussi expulsés tout de suite.</span>`);
-          $("#again").onclick = () => pick("nuke");
-        } catch {}
-      };
-    },
-  },
-  tiktok: {
-    t: "Notifs TikTok", d: "Une vidéo ou un live : le bon salon est prévenu.",
-    async start() {
-      setup([{ cat: "Créateur", name: "vidéos" }, { cat: "Créateur", name: "lives" }, { cat: "Discussion", name: "général" }], "vidéos");
-      composer(false);
-      controls(`<button class="btn blurple" id="vid">Poster une vidéo</button><button class="btn blurple" id="live">Lancer un live</button><span class="hint">Vérifié toutes les 2 minutes. Un salon pour les vidéos, un autre pour les lives.</span>`);
-      $("#vid").onclick = () => { show("vidéos"); post("vidéos", { author: BOT, html: `🎬 <b>Nouvelle vidéo TikTok !</b> <span class="mention">@Notifs</span>\nLe brawler le plus cheaté du moment 😳 #brawlstars\n<a href="https://www.tiktok.com/@nova.clips" target="_blank" rel="noopener" style="color:#00a8fc">tiktok.com/@nova.clips/video/7581…</a>` }); };
-      $("#live").onclick = () => { show("lives"); post("lives", { author: BOT, html: `🔴 <b>nova.clips est en LIVE sur TikTok !</b> <span class="mention">@everyone</span>\nViens vite 👉 <a href="https://www.tiktok.com/@nova.clips/live" target="_blank" rel="noopener" style="color:#00a8fc">tiktok.com/@nova.clips/live</a>` }); };
-    },
-  },
-};
-function pick(key) {
-  run++; lock(false); $(".modal-back")?.remove();
-  document.querySelectorAll("#picker button").forEach(b => b.setAttribute("aria-selected", b.dataset.k === key));
-  SC[key].start();
-}
-$("#picker").innerHTML = Object.entries(SC).map(([k, s]) => `<button role="tab" data-k="${k}" aria-selected="false"><b>${s.t}</b><small>${s.d}</small></button>`).join("");
-$("#picker").querySelectorAll("button").forEach(b => b.onclick = () => pick(b.dataset.k));
-pick("raid");
-
-// ===== modules =====
-const GROUPS = {
-  "Accueil": [["Bienvenue", "Message d'arrivée avec une image, message de départ et MP."], ["Vérification", "Un bouton à cliquer pour accéder au serveur."], ["Rôles automatiques", "Des rôles donnés dès l'arrivée."], ["Rôles à boutons", "Chacun choisit ses rôles en cliquant."], ["Pseudos auto", "Format de pseudo, anti « ! » devant le nom."], ["Rôles persistants", "Ceux qui reviennent récupèrent leurs rôles."], ["Paliers de membres", "Fête les 100, 200, 300 membres."], ["Boosts", "Remercie ceux qui boostent."]],
-  "Communauté": [["Niveaux", "XP en parlant, carte de rang, rôles récompenses."], ["Tickets", "Support privé, questions à l'ouverture, copie à la fermeture."], ["Giveaways", "Concours avec tirage au sort et conditions."], ["Réponses auto", "Le bot répond à des mots-clés."], ["Vocaux temporaires", "Chacun crée son salon vocal."], ["Suggestions", "Les membres proposent, tout le monde vote."], ["Invitations", "Qui a invité qui, avec classement."], ["Modmail", "On écrit au bot en MP pour parler à l'équipe."], ["Candidatures", "Formulaire de recrutement avec accepter ou refuser."], ["Question du jour", "Une question par jour pour lancer la discussion."], ["Réputation", "/rep une fois par jour et /profil."], ["Tags", "Réponses toutes prêtes avec /tag."]],
-  "Fun": [["Économie", "Argent, daily, travail, boutique de rôles, casino."], ["Mini-jeux", "Morpion, pendu, quiz, 8ball, devine le nombre."], ["Actions et memes", "Câlins, gifles en GIF, memes au hasard."], ["Anniversaires", "Souhaités tout seuls le jour J."], ["Starboard", "Les messages les plus likés mis en avant."], ["Comptage", "Un salon où on compte ensemble sans se tromper."], ["Chaîne de mots", "Chaque mot commence par la dernière lettre."], ["Confessions", "Messages anonymes, avec un salon staff en cas d'abus."]],
-  "Automatique": [["Messages programmés", "Un message envoyé à intervalle régulier."], ["Messages épinglés", "Un message qui reste toujours en bas."], ["Salons automatiques", "Salons médias, fils et réactions auto."], ["Suppression auto", "Vide un salon de ses vieux messages."], ["Salons de stats", "Humains, bots, boosts affichés en noms de salons."], ["Rôle vocal", "Un rôle tant qu'on est en vocal."], ["AFK et rappels", "/afk et /rappel."], ["Compteur", "Le nombre de membres dans un salon."]],
-  "Créateurs": [["Notifs TikTok", "Vidéos et lives, chacun dans son salon."], ["Notifs YouTube", "Chaque nouvelle vidéo annoncée."], ["Notifs Twitch", "Annonce quand le live commence."], ["Flux RSS", "Articles, Reddit, blogs annoncés tout seuls."], ["Jeux gratuits", "Les jeux offerts sur l'Epic Games Store."], ["Rappel de bump", "Te rappelle de /bump toutes les 2 heures."]],
-  "Sécurité": [["Automod", "Insultes, pubs, spam, liens, mentions en masse."], ["Anti-raid", "Verrouille le serveur pendant une vague d'arrivées."], ["Anti-nuke", "Stoppe un admin piraté ou un bot malveillant."], ["Anti-phishing", "Supprime les faux liens Nitro et Steam."], ["Avertissements", "Warns avec sanctions automatiques."], ["Signalements", "Clic droit sur un message pour prévenir le staff."], ["Anti ghost ping", "Repère les mentions supprimées."], ["Logs", "Tout ce qui se passe, dans un salon staff."], ["Snipe", "Le dernier message supprimé du salon."]],
-};
-$("#board").innerHTML = Object.entries(GROUPS).map(([g, list]) => `<div class="group"><h3>${g}<small>${list.length}</small></h3><dl>${list.map(([n, d]) => `<dt>${n}</dt><dd>${d}</dd>`).join("")}</dl></div>`).join("");
-
-// ===== commandes =====
-const CMDS = [["aide", "Liste des commandes du bot"], ["ping", "Vérifie que le bot répond"], ["site", "Le site et le dashboard de Guardix"], ["tiktok", "Le TikTok suivi par ce serveur"], ["serveur", "Infos sur le serveur"], ["userinfo", "Infos sur un membre"], ["avatar", "Avatar d'un membre"], ["rank", "Niveau et XP"], ["classement", "Top 10 des niveaux"], ["suggestion", "Propose une idée"], ["sondage", "Crée un sondage"], ["clear", "Supprime des messages"], ["warn", "Avertit un membre"], ["warnings", "Avertissements d'un membre"], ["unwarn", "Retire le dernier avertissement"], ["timeout", "Exclut temporairement un membre"], ["kick", "Expulse un membre"], ["ban", "Bannit un membre"], ["giveaway", "Gère les giveaways"], ["ticket", "Gère le ticket actuel"], ["anniversaire", "Anniversaires"], ["8ball", "Pose une question à la boule magique"], ["pfc", "Pierre, feuille, ciseaux contre le bot"], ["des", "Lance un dé"], ["pileouface", "Pile ou face"], ["choisir", "Le bot choisit pour toi"], ["solde", "Ton argent"], ["daily", "Récupère ta récompense du jour"], ["travail", "Travaille pour gagner de l'argent"], ["payer", "Donne de l'argent à un membre"], ["boutique", "Ce que tu peux acheter"], ["acheter", "Achète un article de la boutique"], ["richesse", "Top 10 des plus riches"], ["invites", "Combien de personnes tu as invitées"], ["topinvites", "Classement des invitations"], ["afk", "Passe en AFK : le bot prévient ceux qui te mentionnent"], ["rappel", "Le bot te rappelle quelque chose plus tard"], ["confession", "Envoie un message anonyme"], ["slots", "Machine à sous"], ["pari", "Pile ou face avec une mise"], ["quiz", "Une question de culture générale : le premier qui trouve gagne"], ["lock", "Verrouille le salon"], ["unlock", "Déverrouille le salon"], ["slowmode", "Mode lent du salon"], ["nick", "Change le pseudo d'un membre"], ["role", "Donne ou retire un rôle"], ["lockdown", "Verrouille ou déverrouille tous les salons (en cas de raid)"], ["blague", "Une blague (pas toujours drôle)"], ["fait", "Un fait insolite"], ["meme", "Un meme au hasard"], ["action", "Fais un câlin, un bisou, une gifle… à quelqu'un"], ["ship", "Compatibilité amoureuse entre deux membres"], ["noter", "Le bot note quelque chose sur 10"], ["devine", "Devine le nombre entre 1 et 100"], ["pendu", "Une partie de pendu dans le salon"], ["mot", "Remets les lettres dans l'ordre, le plus rapide gagne"], ["morpion", "Morpion contre un membre ou contre le bot"], ["meteo", "La météo d'une ville"], ["traduire", "Traduit un texte"], ["calc", "Calculatrice"], ["qr", "Crée un QR code"], ["emoji", "Affiche un emoji en grand"], ["banniere", "La bannière d'un membre"], ["botinfo", "Infos sur le bot"], ["couleur", "Affiche une couleur"], ["snipe", "Le dernier message supprimé ou modifié du salon"], ["todo", "Ta liste de choses à faire"], ["roleinfo", "Infos sur un rôle"], ["tag", "Affiche une réponse enregistrée (FAQ)"], ["annonce", "Envoie une belle annonce"], ["rep", "Donne un point de réputation (1 par jour)"], ["profil", "Le profil d'un membre"], ["hebdo", "Ta récompense de la semaine"], ["crime", "Tente un coup risqué"], ["peche", "Va pêcher"], ["voler", "Tente de voler un membre"], ["blackjack", "Blackjack contre le bot"], ["roulette", "Roulette du casino"], ["unban", "Débannit quelqu'un"], ["tempban", "Bannit pour un temps"], ["softban", "Bannit puis débannit (efface ses messages)"], ["purge", "Supprime des messages avec un filtre"], ["nuke", "Recrée le salon à neuf (efface tout l'historique)"], ["massrole", "Donne ou retire un rôle à tout le monde"], ["xp", "Gère l'XP d'un membre"], ["notestaff", "Notes privées du staff sur un membre"], ["modmail", "Ferme une conversation modmail"]];
-const STAFF = new Set(["clear", "warn", "warnings", "unwarn", "timeout", "kick", "ban", "lock", "unlock", "slowmode", "nick", "role", "lockdown", "annonce", "unban", "tempban", "softban", "purge", "nuke", "massrole", "xp", "notestaff", "modmail", "giveaway"]);
-const drawCmds = () => {
-  const q = $("#cmdSearch").value.replace(/^\//, "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-  const list = CMDS.filter(([n, d]) => !q || (n + " " + d).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").includes(q));
-  $("#cmdList").innerHTML = `<div class="head">${list.length ? `COMMANDES DE GUARDIX (${list.length})` : "AUCUNE COMMANDE NE CORRESPOND"}</div>` +
-    list.map(([n, d]) => `<div class="cmd" role="listitem"><b>/${n}</b><span>${d}</span>${STAFF.has(n) ? "<em>staff</em>" : ""}</div>`).join("");
-};
-$("#cmdSearch").addEventListener("input", () => { if (!$("#cmdSearch").value.startsWith("/")) $("#cmdSearch").value = "/" + $("#cmdSearch").value; drawCmds(); });
-drawCmds();
-</script>
+<script src="site.js"></script>
 </body>
 </html>
