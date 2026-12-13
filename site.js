@@ -11,10 +11,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;",
 
 // serveurs + avis : stats.json est une copie des infos publiques du bot
 const STATS = (async () => {
-  for (const u of ["https://raw.githubusercontent.com/n0pty/guardix/main/stats.json", "stats.json"]) {
-    try { return await (await fetch(u, { cache: "no-cache" })).json(); } catch {}
-  }
-  return null;
+  try { return await (await fetch("stats.json", { cache: "no-cache" })).json(); } catch { return null; }
 })();
 const starRow = k => `<span class="stars" aria-hidden="true">${"★".repeat(k)}<span class="off">${"★".repeat(5 - k)}</span></span>`;
 const reviewCard = x => `<div class="rv">${starRow(x.stars)}<span class="sr-only">${x.stars} sur 5</span>${x.text ? `<p>${esc(x.text)}</p>` : ""}<div class="who">${x.avatar ? `<img src="${esc(x.avatar)}" alt="">` : ""}${esc(x.name)}${x.t ? `<time datetime="${new Date(x.t).toISOString()}">${new Date(x.t).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}</time>` : ""}</div></div>`;
