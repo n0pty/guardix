@@ -153,7 +153,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 /* --- pages séparées --- */
 header nav a[aria-current="page"]{color:var(--text)}
 header nav a[aria-current="page"]::after{content:"";display:block;height:2px;background:var(--accent);border-radius:2px;margin-top:3px}
-.pagehead{padding:70px 0 0;position:relative}
+.pagehead{padding-top:70px;position:relative}
+main{overflow-x:clip}
 .pagehead::before{content:"";position:absolute;left:50%;top:-200px;width:900px;height:460px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(242,61,92,.16),transparent);pointer-events:none;z-index:-1}
 .pagehead h1{font-size:clamp(36px,5vw,56px);font-weight:800;letter-spacing:-.035em;line-height:1.05}
 .pagehead p{color:var(--muted);font-size:18px;max-width:62ch;margin-top:12px}
@@ -187,3 +188,23 @@ main>section:first-of-type{padding-top:40px}
 .rv .who img{width:28px;height:28px;border-radius:50%}
 @media (max-width:640px){.proof .meta i{display:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.proof .rate{display:inline-flex;align-items:center;gap:6px;border-radius:8px}.proof .rate:hover b{text-decoration:underline}
+#avisSec h2 a:hover{color:var(--accent2)}
+.rv .who time{margin-left:auto;font-weight:500;color:var(--dim);font-size:13px}
+/* page des avis */
+.avis-page{padding-top:40px}
+.avis-page .reviews{justify-content:flex-start}
+.sum{display:flex;gap:40px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 30px}
+.sum .big{display:grid;justify-items:start;gap:4px}.sum .big b{font-size:56px;font-weight:800;line-height:1;letter-spacing:-.03em}.sum .big .stars{font-size:20px}.sum .big small{color:var(--muted);font-size:14px}
+.dist{flex:1;min-width:240px;display:grid;gap:7px}
+.dist .bar{display:grid;grid-template-columns:34px 1fr 28px;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.dist i{height:8px;border-radius:9px;background:var(--card2);overflow:hidden}.dist em{display:block;height:100%;background:#f5b82e;border-radius:9px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
+.filters button{font:600 14px var(--sans);color:var(--muted);background:var(--card);border:1px solid var(--line2);border-radius:99px;padding:6px 14px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.avis-page .reviews{margin-top:18px}
+.empty{text-align:center;padding:60px 0 10px}.empty h2{font-size:28px}.empty p{color:var(--muted);margin-top:10px}
+.how{color:var(--dim);font-size:14px;margin-top:40px;text-align:center}
+.none{color:var(--muted)}
+.pagehead code,.how code,.empty code{background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:.9em;color:var(--text)}
