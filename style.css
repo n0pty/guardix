@@ -164,3 +164,26 @@ main>section:first-of-type{padding-top:40px}
 .go b{display:flex;justify-content:space-between;align-items:center;font-size:18px}.go b span{color:var(--accent2)}
 .go p{color:var(--muted);font-size:15px;margin-top:6px}
 @media (max-width:980px){.go{grid-template-columns:1fr}}
+
+/* bandeau : serveurs qui utilisent Guardix + avis */
+.proof{position:relative;margin:30px auto 0;max-width:640px}
+.ticks{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:6px 22px;color:var(--muted);font-size:14px;font-weight:600}
+.ticks li{display:flex;align-items:center;gap:7px}.ticks li::before{content:"";width:12px;height:7px;border:solid #3fbf75;border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) translateY(-2px)}
+.logos{margin-top:16px;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.logos .track{display:flex;gap:10px;width:max-content;animation:defile var(--dur,30s) linear infinite}
+.logos:hover .track{animation-play-state:paused}
+.logos .sv{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--line2);background:var(--card2);overflow:hidden;display:grid;place-items:center;font-weight:800;font-size:14px;color:var(--muted)}
+.logos .sv img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes defile{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.logos .track{animation:none;margin:0 auto}}
+.proof .meta{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-top:16px;font-size:15px;color:var(--muted)}
+.proof .meta b{color:var(--text)}.proof .meta i{width:1px;height:18px;background:var(--line2)}
+.stars{color:#f5b82e;letter-spacing:2px}.stars .off{color:var(--line2)}
+.proof code,.lead code{background:var(--card2);border:1px solid var(--line2);border-radius:6px;padding:1px 6px;font-size:.9em;color:var(--text)}
+.reviews{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:36px;text-align:left}
+.rv{flex:0 1 360px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.rv p{margin-top:10px;color:var(--text)}
+.rv .who{display:flex;align-items:center;gap:10px;margin-top:16px;color:var(--muted);font-size:14px;font-weight:600}
+.rv .who img{width:28px;height:28px;border-radius:50%}
+@media (max-width:640px){.proof .meta i{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
